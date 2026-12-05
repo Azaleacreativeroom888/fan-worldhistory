@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界史に関する人物 | 群青の書</title>
+<meta name="description" content="世界史を動かした人物を、名前・国・生没年・解説でまとめた人物録。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#0a1128;
+    --bg-primary:#12204f;
+    --bg-secondary:#1a2c63;
+    --bg-card:#1e3272;
+    --gold:#c9a227;
+    --gold-bright:#e8c468;
+    --gold-dim:rgba(201,162,39,0.35);
+    --text-primary:#ede6d3;
+    --text-muted:#9aa3c9;
+    --text-faint:#6d78a3;
+    --line:rgba(201,162,39,0.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-void);
+    color:var(--text-primary);
+    font-family:'Noto Serif JP','Shippori Mincho',serif;
+    line-height:1.9;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* --- ヘッダー --- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,17,40,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+  }
+  .brand{
+    font-family:'Cinzel',serif;font-size:1.25rem;letter-spacing:0.12em;
+    color:var(--gold-bright);display:flex;align-items:center;gap:10px;
+  }
+  .brand .kanji{
+    font-family:'Shippori Mincho',serif;color:var(--text-primary);
+    font-size:1.05rem;letter-spacing:0.06em;
+  }
+  nav ul{list-style:none;display:flex;gap:2.2rem;}
+  nav a{
+    font-size:0.92rem;letter-spacing:0.08em;color:var(--text-muted);
+    position:relative;padding:4px 0;transition:color .3s;
+  }
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:-4px;
+    width:0;height:1px;background:var(--gold);transition:width .35s ease;
+  }
+  nav a:hover, nav a.active{color:var(--gold-bright);}
+  nav a:hover::after, nav a.active::after{width:100%;}
+  .menu-btn{display:none;background:none;border:1px solid var(--gold-dim);color:var(--gold-bright);
+    width:40px;height:40px;border-radius:2px;font-size:1.2rem;cursor:pointer;}
+
+  @media (max-width:760px){
+    nav ul{
+      position:fixed;top:0;right:-100%;width:70%;height:100vh;
+      background:var(--bg-primary);flex-direction:column;
+      padding:100px 32px;gap:1.8rem;transition:right .4s ease;
+      border-left:1px solid var(--line);
+    }
+    nav ul.open{right:0;}
+    .menu-btn{display:block;}
+  }
+
+  /* --- パンくず --- */
+  .breadcrumb{
+    max-width:860px;margin:0 auto;padding:28px 24px 0;
+    font-size:0.8rem;color:var(--text-faint);letter-spacing:0.03em;
+  }
+  .breadcrumb a{color:var(--gold);transition:color .3s;}
+  .breadcrumb a:hover{color:var(--gold-bright);}
+
+  /* --- ページヘッダー --- */
+  .page-head{
+    max-width:860px;margin:0 auto;padding:36px 24px 44px;
+    text-align:center;border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'EB Garamond',serif;font-style:italic;color:var(--gold);
+    letter-spacing:0.22em;font-size:0.82rem;text-transform:uppercase;margin-bottom:1rem;
+  }
+  .page-head h1{
+    font-family:'Shippori Mincho',serif;font-size:clamp(1.9rem,5vw,2.6rem);
+    font-weight:600;letter-spacing:0.05em;color:var(--gold-bright);line-height:1.4;
+  }
+  .page-head .en{
+    display:block;font-family:'Cinzel',serif;font-size:0.95rem;letter-spacing:0.15em;
+    color:var(--text-faint);margin-top:0.8rem;
+  }
+  .page-head p.lead{color:var(--text-muted);font-size:0.92rem;margin-top:1.4rem;}
+
+  /* --- 検索 --- */
+  .search-wrap{max-width:860px;margin:0 auto;padding:36px 24px 0;}
+  .search-wrap input{
+    width:100%;background:var(--bg-primary);border:1px solid var(--line);border-radius:2px;
+    padding:13px 16px;color:var(--text-primary);font-family:inherit;font-size:0.94rem;
+    transition:border-color .3s;
+  }
+  .search-wrap input::placeholder{color:var(--text-faint);}
+  .search-wrap input:focus{outline:none;border-color:var(--gold);}
+  .count{font-size:0.8rem;color:var(--text-faint);margin-top:10px;letter-spacing:0.03em;}
+
+  /* --- 人物リスト --- */
+  .people{max-width:860px;margin:0 auto;padding:28px 24px 120px;display:grid;gap:16px;}
+  .person{
+    position:relative;overflow:hidden;
+    background:var(--bg-secondary);border:1px solid var(--line);border-radius:3px;
+    padding:24px 26px 24px 30px;transition:border-color .3s;
+  }
+  .person::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg, var(--gold), transparent);
+  }
+  .person:hover{border-color:var(--gold-dim);}
+  .person-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;margin-bottom:4px;
+  }
+  .person-name{
+    font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:600;color:var(--gold-bright);
+  }
+  .person-country{
+    font-size:0.78rem;letter-spacing:0.06em;color:var(--text-muted);
+    border:1px solid var(--gold-dim);border-radius:20px;padding:2px 14px;
+  }
+  .person-years{
+    font-family:'EB Garamond',serif;font-style:italic;font-size:0.9rem;
+    color:var(--gold);letter-spacing:0.04em;margin-bottom:10px;display:block;
+  }
+  .person-desc{font-size:0.92rem;color:var(--text-primary);line-height:1.9;}
+
+  .no-result{
+    display:none;text-align:center;color:var(--text-faint);font-size:0.9rem;padding:40px 0;
+  }
+
+  /* --- 戻る --- */
+  .series-nav{max-width:860px;margin:0 auto;padding:0 24px 100px;display:flex;justify-content:flex-end;}
+  .series-nav a{
+    font-size:0.85rem;letter-spacing:0.06em;color:var(--text-muted);
+    border:1px solid var(--gold-dim);border-radius:2px;padding:10px 20px;transition:all .3s;
+  }
+  .series-nav a:hover{color:var(--gold-bright);border-color:var(--gold);background:rgba(201,162,39,0.08);}
+
+  /* --- フッター --- */
+  footer{background:var(--bg-void);border-top:1px solid var(--line);padding:64px 24px 32px;}
+  .footer-inner{max-width:1080px;margin:0 auto;}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line);}
+  .footer-brand .brand{margin-bottom:14px;}
+  .footer-brand p{color:var(--text-faint);font-size:0.85rem;max-width:280px;}
+  .footer-links h4{
+    font-size:0.8rem;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;
+    margin-bottom:16px;font-family:'EB Garamond',serif;font-style:italic;
+  }
+  .footer-links ul{list-style:none;}
+  .footer-links li{margin-bottom:10px;}
+  .footer-links a{color:var(--text-muted);font-size:0.88rem;transition:color .3s;}
+  .footer-links a:hover{color:var(--gold-bright);}
+  .footer-cols{display:flex;gap:64px;flex-wrap:wrap;}
+  .ai-notice{
+    margin-top:32px;padding:18px 22px;border:1px solid var(--line);border-radius:3px;
+    font-size:0.78rem;color:var(--text-faint);line-height:1.8;
+  }
+  .ai-notice strong{color:var(--gold);}
+  .copyright{margin-top:24px;text-align:center;font-size:0.78rem;color:var(--text-faint);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><span>群青の書</span><span class="kanji">— 世界史アーカイブ —</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="メニュー">☰</button>
+    <nav>
+      <ul id="navList">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="gallery.html" class="active">GALLERY</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<p class="breadcrumb"><a href="gallery.html">ギャラリー</a> ／ 世界史に関する人物</p>
+
+<div class="page-head">
+  <p class="eyebrow">Figures</p>
+  <h1>世界史に関する人物<span class="en">FIGURES OF WORLD HISTORY</span></h1>
+  <p class="lead">世界史を動かした人物を、名前・国・生没年・解説の四点でまとめた人物録。</p>
+</div>
+
+<div class="search-wrap">
+  <input type="search" id="search" placeholder="名前・国・解説から検索">
+  <p class="count" id="count"></p>
+</div>
+
+<!--
+  人物を追加する時は、下の .person ブロックを1つコピーして
+  ① .person-name(名前) ② .person-country(国) ③ .person-years(生没年) ④ .person-desc(解説)
+  を書き換える。
+-->
+<main class="people" id="people">
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">アレクサンドロス3世（大王）</h2>
+      <span class="person-country">マケドニア</span>
+    </div>
+    <span class="person-years">前356 — 前323</span>
+    <p class="person-desc">マケドニア王。東方遠征でアケメネス朝ペルシアを滅ぼし、ギリシアからインド西北部に及ぶ大帝国を築いた。彼の死後、帝国は分裂し、ヘレニズム文化が各地に広がった。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">ユリウス・カエサル</h2>
+      <span class="person-country">ローマ</span>
+    </div>
+    <span class="person-years">前100 — 前44</span>
+    <p class="person-desc">共和政ローマの政治家・軍人。ガリア遠征で名をあげ、内戦に勝利して終身独裁官となったが、共和政の崩壊を恐れた元老院議員らに暗殺された。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">アウグストゥス（オクタウィアヌス）</h2>
+      <span class="person-country">ローマ</span>
+    </div>
+    <span class="person-years">前63 — 後14</span>
+    <p class="person-desc">カエサルの養子で、ローマ帝国の初代皇帝。共和政の形式を残しつつ実質的な帝政を築き、「パクス・ロマーナ」と呼ばれる長い平和の基礎を作った。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">ムハンマド</h2>
+      <span class="person-country">アラビア半島</span>
+    </div>
+    <span class="person-years">570頃 — 632</span>
+    <p class="person-desc">イスラーム教の創始者。メッカで神の啓示を受けたとされ、のちにメディナで教団国家を築き、アラビア半島の統一へ道を開いた。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">カール大帝（シャルルマーニュ）</h2>
+      <span class="person-country">フランク王国</span>
+    </div>
+    <span class="person-years">742頃 — 814</span>
+    <p class="person-desc">フランク王国の国王。西ヨーロッパの広い地域を統一し、800年にローマ教皇からローマ皇帝の冠を授けられた。西ヨーロッパ世界の原型を作った人物とされる。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">チンギス・ハン</h2>
+      <span class="person-country">モンゴル</span>
+    </div>
+    <span class="person-years">1162頃 — 1227</span>
+    <p class="person-desc">モンゴル帝国の創始者。モンゴル高原の諸部族を統一して1206年にハンの位につき、中央アジアや西アジアにまで勢力を広げた。のちの大帝国の礎を築いた。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">ジャンヌ・ダルク</h2>
+      <span class="person-country">フランス</span>
+    </div>
+    <span class="person-years">1412頃 — 1431</span>
+    <p class="person-desc">百年戦争で活躍したフランスの少女。オルレアンの包囲を解いてシャルル7世の戴冠に貢献したが、のちにイギリス側に捕らえられ、異端として火刑に処された。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">レオナルド・ダ・ヴィンチ</h2>
+      <span class="person-country">イタリア</span>
+    </div>
+    <span class="person-years">1452 — 1519</span>
+    <p class="person-desc">ルネサンス期の画家・科学者・技術者。「モナ・リザ」「最後の晩餐」などの絵画で知られ、解剖学や機械の設計など幅広い分野に手稿を残した。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">クリストファー・コロンブス</h2>
+      <span class="person-country">ジェノヴァ（スペイン王室の支援）</span>
+    </div>
+    <span class="person-years">1451頃 — 1506</span>
+    <p class="person-desc">イタリア出身の航海者。スペイン女王イサベルの支援を受けて西回りでインドを目指し、1492年にカリブ海の島々に到達。ヨーロッパと新大陸の接触のきっかけとなった。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">ナポレオン・ボナパルト</h2>
+      <span class="person-country">フランス</span>
+    </div>
+    <span class="person-years">1769 — 1821</span>
+    <p class="person-desc">フランス革命後の軍人・政治家。1804年に皇帝となり、ヨーロッパの大部分を支配下においたが、ロシア遠征の失敗などで没落し、セントヘレナ島で没した。ナポレオン法典でも知られる。</p>
+  </div>
+
+  <div class="person">
+    <div class="person-head">
+      <h2 class="person-name">孫文</h2>
+      <span class="person-country">中国</span>
+    </div>
+    <span class="person-years">1866 — 1925</span>
+    <p class="person-desc">中国の革命家。三民主義を唱え、1911年の辛亥革命で清朝を倒して中華民国の成立に貢献した。「革命いまだ成らず」の言葉でも知られる。</p>
+  </div>
+
+  <p class="no-result" id="noResult">該当する人物が見つかりませんでした。</p>
+
+</main>
+
+<div class="series-nav">
+  <a href="gallery.html">ギャラリーに戻る</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="brand"><span>群青の書</span></p>
+        <p>ラピスラズリの群青と写本の金——世界史の断片を綴るアーカイブサイト。</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-links">
+          <h4>Site</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Azalea Creative Room</h4>
+          <ul>
+            <li><a href="https://azaleacreativeroom888.github.io/" target="_blank" rel="noopener">Creative Room Hub</a></li>
+            <li><a href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">Pixiv</a></li>
+            <li><a href="https://kakuyomu.jp/users/azalea_azalea72" target="_blank" rel="noopener">Kakuyomu</a></li>
+            <li><a href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ai-notice">
+      <strong>AI学習利用の禁止について</strong><br>
+      本サイトに掲載する文章・イラスト・画像等の著作物について、生成AIの学習データとしての使用を固く禁じます。無断でのAI学習・複製・二次利用はお控えください。
+    </div>
+    <p class="copyright">© 2026 群青の書 / Azalea Creative Room. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.getElementById('navList');
+  menuBtn.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  // 人物検索
+  const people = Array.from(document.querySelectorAll('.person'));
+  const search = document.getElementById('search');
+  const count = document.getElementById('count');
+  const noResult = document.getElementById('noResult');
+
+  function update() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    people.forEach(p => {
+      const match = !q || p.textContent.toLowerCase().includes(q);
+      p.style.display = match ? '' : 'none';
+      if (match) shown++;
+    });
+    count.textContent = shown + ' 名';
+    noResult.style.display = shown === 0 ? 'block' : 'none';
+  }
+  search.addEventListener('input', update);
+  update();
+</script>
+
+</body>
+</html>
